@@ -91,6 +91,7 @@ h2 { font-size: 19px; margin: 28px 0 10px; }
     <a class="boton" id="b-wiki" target="_blank"><span class="ico">📚</span>Buscar en la wiki<small>Wikipedia, medicina, reparaciones… sin internet</small></a>
     <a class="boton" id="b-ia" target="_blank"><span class="ico">🤖</span>Preguntar a la IA<small>La IA de casa, sin internet</small></a>
     <a class="boton" id="b-chat" target="_blank"><span class="ico">💬</span>Chat de casa<small>Hablar entre nosotros sin internet</small></a>
+    <a class="boton" id="b-lastbook" target="_blank" style="display:none"><span class="ico">🎒</span>Lastbook<small>Guías, vídeos y mapas (en inglés)</small></a>
     <a class="boton" href="#guias" onclick="abrirGuia('auxilios')"><span class="ico">🩹</span>Primeros auxilios<small>Qué hacer ya, paso a paso</small></a>
     <a class="boton" href="#guias" onclick="abrirGuia('animales')"><span class="ico">🐾</span>Animales<small>Primeros auxilios veterinarios</small></a>
     <a class="boton" href="#guias" onclick="abrirGuia('agua')"><span class="ico">💧</span>Agua y comida<small>Potabilizar y conservar</small></a>
@@ -268,6 +269,7 @@ function pintar() {
   const sv = d.servicios || { ia_web: ia, chat: true };
   $('#b-ia').classList.toggle('apagado', !ia || !sv.ia_web);
   $('#b-chat').classList.toggle('apagado', !sv.chat);
+  if (e.lastbook) { const l = $('#b-lastbook'); l.href = e.lastbook; l.style.display = ''; l.classList.toggle('apagado', !sv.lastbook); }
   document.querySelectorAll('[data-wiki]').forEach(a => { a.href = e.kiwix === '#' ? '#' : `${e.kiwix}/${a.dataset.wiki}/`; a.target = '_blank'; });
   document.querySelectorAll('[data-art]').forEach(a => { a.href = e.kiwix === '#' ? '#' : `${e.kiwix}/content/${a.dataset.art}`; a.target = '_blank'; });
   const b = $('#b-emergencia');
